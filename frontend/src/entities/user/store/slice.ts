@@ -23,8 +23,11 @@ const userSlice = createSlice({
       state.data = null;
       state.isAuth = false;
     },
+    changeAuth(state, action: PayloadAction<boolean>) {
+      state.isAuth = action.payload;
+    },
   },
 });
 
-export const { addUser, deleteUser } = userSlice.actions;
+export const { addUser, deleteUser, changeAuth } = userSlice.actions;
 export default userSlice.reducer;

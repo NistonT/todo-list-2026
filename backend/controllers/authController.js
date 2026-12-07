@@ -134,6 +134,10 @@ function remove(req, res) {
 }
 
 function getMe(req, res) {
+	if (!req.user || !req.user.login) {
+		return res.status(401).json({ status: 401, message: "Неавторизован" });
+	}
+
 	const { login } = req.user;
 	const data = getUsers();
 	const user = data.users.find(u => u.login === login);
