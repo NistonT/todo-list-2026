@@ -1,6 +1,6 @@
 import { baseApi } from "@/shared/api/base";
 import type { TAuthResponse } from "@/shared/model/types/base";
-import type { TLoginFormData } from "../model";
+import { TLoginFormData } from "../model/schema";
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
@@ -11,7 +11,7 @@ export const authApi = baseApi.injectEndpoints({
         body: data,
       }),
 
-      async onQueryStarted(arg, { queryFulfilled }) {
+      async onQueryStarted(_, { queryFulfilled }) {
         try {
           const { data } = await queryFulfilled;
           localStorage.setItem("token", data.access_token);

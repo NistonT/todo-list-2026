@@ -133,4 +133,42 @@ function remove(req, res) {
 	}
 }
 
-module.exports = { register, login, update, remove };
+function getMe(req, res) {
+	if (!req.user || !req.user.login) {
+		return res.status(401).json({ status: 401, message: "Неавторизован" });
+	}
+
+	const { login } = req.user;
+	const data = getUsers();
+	const user = data.users.find(u => u.login === login);
+
+	if (!user) {
+		return res
+			.status(404)
+			.json({ status: 404, message: "Пользователь не найден" });
+	}
+
+	const { password, ...userData } = user;
+	res.status(200).json(userData);
+}
+
+function searchUsers(req, res) {
+	const { login } = req.query;
+	const currentUserId = req.user.id;
+
+	const data = getUsers();
+
+	let users = data.users.filter(u => u.id !== currentUserId);
+
+	if (login) {
+		users = users.filter(u =>
+			u.login.toLowerCase().includes(login.toLowerCase()),
+		);
+	}
+
+	const safeUsers = users.map(({ password, ...user }) => user);
+
+	res.status(200).json(safeUsers);
+}
+
+module.exports = { register, login, update, remove, getMe, searchUsers };
