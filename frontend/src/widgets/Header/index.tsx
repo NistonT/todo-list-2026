@@ -1,29 +1,22 @@
-import type { RootState } from "@/app/store/store";
-import { useLogout } from "@/features/logout/hook/useLogout";
-import { pageRouter } from "@/shared/consts/page-router";
-import { ButtonIcon, LogoHeader } from "@/shared/ui";
-import { LogOut } from "lucide-react";
-import { useSelector } from "react-redux";
-import { Link } from "react-router";
+import { LogoHeader } from "@/shared/ui";
+import { m } from "motion/react";
+import { AuthLinks } from "./ui";
 
 export const Header = () => {
-  const isAuth = useSelector((state: RootState) => state.user.isAuth);
-
-  const { handleLogout } = useLogout();
-
   return (
-    <header className="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center">
-      <div className="flex justify-between w-full">
-        <LogoHeader />
+    <m.header
+      className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200 shadow-sm"
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+    >
+      <m.div className="container mx-auto px-5 py-4 flex flex-wrap items-center justify-between" initial="hidden" animate="visible">
+        <m.div>
+          <LogoHeader />
+        </m.div>
 
-        {isAuth && <Link to={pageRouter.PROFILE}>Profile</Link>}
-
-        {isAuth && (
-          <ButtonIcon onClick={handleLogout} icon={LogOut}>
-            Logout
-          </ButtonIcon>
-        )}
-      </div>
-    </header>
+        <AuthLinks />
+      </m.div>
+    </m.header>
   );
 };
